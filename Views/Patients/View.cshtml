@@ -1,0 +1,125 @@
+﻿@model MicrocareMVC.Models.Patients.Patient
+
+<div class="container-fluid mt-4">
+    <div class="row g-3">
+
+        <!-- ================= LEFT PROFILE ================= -->
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+
+                    <div class="rounded-circle bg-light mx-auto mb-3 d-flex align-items-center justify-content-center"
+                         style="width:90px;height:90px;font-size:40px;">
+                        👤
+                    </div>
+
+                    <h6 class="mb-1 fw-bold">@Model.PatientName</h6>
+                    <small class="text-muted">
+                        27 Years · @Model.Gender
+                    </small>
+
+                    <hr />
+
+                    <div class="text-start small">
+                        <p class="mb-2">
+                            <strong>National ID</strong><br />
+                            <span class="text-muted">@Model.DocumentId</span>
+                        </p>
+                        <p class="mb-2">
+                            <strong>Birth Date</strong><br />
+                            <span class="text-muted">@Model.BirthDate?.ToString("dd-MM-yyyy")</span>
+                        </p>
+                        <p class="mb-2">
+                            <strong>Marital Status</strong><br />
+                            <span class="text-muted">@Model.MaritalStatus</span>
+                        </p>
+                        <p class="mb-0">
+                            <strong>Occupation</strong><br />
+                            <span class="text-muted">@Model.Occupation</span>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= RIGHT PANEL ================= -->
+        <div class="col-md-9">
+            <div class="card shadow-sm border-0">
+
+                <!-- Tabs -->
+                <div class="card-header bg-white border-bottom">
+                    <ul class="nav nav-tabs card-header-tabs">
+                        <li class="nav-item">
+                            <a class="nav-link active fw-semibold">Response</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link">Benefits</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body">
+
+                    <span class="badge rounded-pill bg-primary mb-3 px-3 py-2">
+                        <i class="bi bi-info-circle me-1"></i> Payer Response
+                    </span>
+
+                    <!-- Rows -->
+                    <div class="row py-1 border-bottom">
+                        <div class="col-md-4 text-muted">Payer Name</div>
+                        <div class="col-md-8 fw-semibold">@Model.Payer</div>
+                    </div>
+
+                    <div class="row py-1 border-bottom">
+                        <div class="col-md-4 text-muted">Reference Number</div>
+                        <div class="col-md-8">@Model.PolicyNo</div>
+                    </div>
+
+                    <div class="row py-2 border-bottom">
+                        <div class="col-md-4 text-muted">Outcome</div>
+                        <div class="col-md-8">
+                            <span class="badge bg-danger">Error</span>
+                        </div>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div class="alert alert-danger mt-3 mb-4">
+                        <strong>The HIC Unable To Process Your Message.</strong><br />
+                        For more information please contact the payer.
+                    </div>
+
+                    <div class="row py-1 border-bottom">
+                        <div class="col-md-4 text-muted">Request Date</div>
+                        <div class="col-md-8">
+                            @DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss")
+                        </div>
+                    </div>
+
+                    <div class="row py-1 border-bottom">
+                        <div class="col-md-4 text-muted">Request Bundle Id</div>
+                        <div class="col-md-8 text-muted">**************</div>
+                    </div>
+
+                    <div class="row py-1 border-bottom">
+                        <div class="col-md-4 text-muted">Response Bundle Id</div>
+                        <div class="col-md-8 text-muted">**************</div>
+                    </div>
+
+                    <div class="row py-1 border-bottom">
+                        <div class="col-md-4 text-muted">Transferal</div>
+                        <div class="col-md-8">@((Model.IsTransfer) ? "Yes" : "No")</div>
+                    </div>
+
+                    <div class="row py-1">
+                        <div class="col-md-4 text-muted">New Born</div>
+                        <div class="col-md-8">@((Model.NewBorn) ? "Yes" : "No")</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

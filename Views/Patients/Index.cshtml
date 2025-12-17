@@ -1,0 +1,147 @@
+﻿
+@model List<MicrocareMVC.Models.Patients.Patient>
+
+
+<div class="card shadow-sm mt-4 border-0">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Patient List</span>
+        <span class="badge bg-light text-primary">@Model?.Count() ?? 0</span>
+
+    </div>
+    <div class="card shadow-sm mb-3">
+        <div class="card-body bg-light">
+
+            <form class="row g-2 align-items-center">
+
+                <!-- PAYER -->
+                <div class="col-md-2">
+                    <select class="form-select">
+                        <option selected>Select a Payer</option>
+                        <option>ABC Insurance</option>
+                        <option>XYZ Health</option>
+                    </select>
+                </div>
+
+                <!-- FROM DATE -->
+                <div class="col-md-2">
+                    <input type="date" class="form-control" placeholder="dd-mm-yyyy" />
+                </div>
+
+                <!-- TO DATE -->
+                <div class="col-md-2">
+                    <input type="date" class="form-control" placeholder="dd-mm-yyyy" />
+                </div>
+
+                <!-- DOCUMENT TYPE -->
+                <div class="col-md-2">
+                    <select class="form-select">
+                        <option selected>Document Type</option>
+                        <option>Aadhar</option>
+                        <option>Passport</option>
+                    </select>
+                </div>
+
+                <!-- DOCUMENT NUMBER -->
+                <div class="col-md-2">
+                    <input type="text" class="form-control" placeholder="Document No" />
+                </div>
+
+                <!-- SEARCH BUTTON -->
+                <div class="col-md-1 d-grid">
+                    <button type="submit" class="btn btn-primary">
+                        🔍
+                    </button>
+                </div>
+
+                <!-- REFRESH BUTTON -->
+                <div class="col-md-1 d-grid">
+                    <button type="reset" class="btn btn-outline-primary">
+                        🔄
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-center">
+                <tr class="small text-uppercase text-muted">
+                    <th>Payer</th>
+                    <th>Date</th>
+                    <th>Patient Name</th>
+                    <th>Policy Holder</th>
+                    <th>Status</th>
+                    <th>New Born</th>
+                    <th style="width:160px;">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var patient in Model)
+                    {
+                        <tr>
+                            <td>@patient.Payer</td>
+
+                            <td class="text-center">
+                                @patient.BirthDate?.ToString("dd-MMM-yyyy")
+                            </td>
+
+                            <td class="fw-semibold">
+                                @patient.PatientName
+                            </td>
+
+                            <td>@patient.PolicyHolderName</td>
+
+                            <td class="text-center">
+                                @if (patient.Status?.ToLower() == "active")
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        @patient.Status
+                                    </span>
+                                }
+                            </td>
+
+                            <td class="text-center">
+                                @if (patient.NewBorn)
+                                {
+                                    <span class="badge bg-info">Yes</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-light text-dark">No</span>
+                                }
+                            </td>
+
+                            <td class="text-center">
+                                <a asp-controller="Patients"
+                                   asp-action="View"
+                                   asp-route-id="@patient.Id"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i> View
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-muted">
+                            <i class="bi bi-info-circle"></i> No patient records found
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div> 
